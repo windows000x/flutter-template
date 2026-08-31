@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_template/core/utils/common_icons.dart';
+import 'package:prithbrokenicons/prith_broken_icons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:flutter_template/core/styles/app_colors.dart';
 import 'package:flutter_template/core/styles/app_text_style.dart';
@@ -79,14 +79,17 @@ class CommonAppButton extends StatelessWidget {
                   iconAsset ?? "",
                   color: iconColor,
                   errorBuilder: (context, error, stackTrace) {
-                    return Icon(CommonIcons.image, color: AppColors.colorWhite);
+                    return Icon(
+                      PrithBrokenIcons.image,
+                      color: AppColors.colorWhite,
+                    );
                   },
                 ),
                 10.horizontalSpace,
               ],
               if (iconData != null) ...[
                 Icon(
-                  iconData ?? CommonIcons.image,
+                  iconData ?? PrithBrokenIcons.image,
                   color: AppColors.colorWhite,
                 ),
                 10.horizontalSpace,

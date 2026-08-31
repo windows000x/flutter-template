@@ -45,6 +45,7 @@ dependencies:
   flutter_local_notifications: ^21.0.0
   connectivity_plus: ^7.1.1
   screen_protector: ^1.5.1
+  prithbrokenicons: ^1.0.3
 
 dev_dependencies:
   flutter_test:
@@ -73,10 +74,3 @@ flutter:
     - assets/icons/2x/
     - assets/icons/3x/
 
-  fonts:
-    - family: broken
-      fonts:
-        - asset: assets/fonts/broken.ttf
-    - family: broken_filled
-      fonts:
-        - asset: assets/fonts/broken_filled.ttf

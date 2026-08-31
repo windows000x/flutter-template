@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/core/styles/app_colors.dart';
-import 'package:flutter_template/core/utils/common_icons.dart';
+import 'package:prithbrokenicons/prith_broken_icons.dart';
 
 class CommonImageWidget extends StatelessWidget {
   final BoxFit? fit;
@@ -34,12 +34,12 @@ class CommonImageWidget extends StatelessWidget {
             color: AppColors.colorWhite,
             child: icon == null
                 ? Icon(
-                    CommonIcons.gallery,
+                    PrithBrokenIcons.gallery,
                     size: iconSize,
                     color: Colors.red.withValues(alpha: 0.5),
                   )
                 : Icon(
-                    icon ?? CommonIcons.gallery,
+                    icon ?? PrithBrokenIcons.gallery,
                     color: Colors.red.withValues(alpha: 0.5),
                     size: 30,
                   ),
@@ -59,12 +59,12 @@ class CommonImageWidget extends StatelessWidget {
                     ? SizedBox.shrink()
                     : icon == null
                     ? Icon(
-                        CommonIcons.gallery,
+                        PrithBrokenIcons.gallery,
                         size: iconSize,
                         color: Colors.red.withValues(alpha: 0.5),
                       )
                     : Icon(
-                        icon ?? CommonIcons.gallery,
+                        icon ?? PrithBrokenIcons.gallery,
                         color: Colors.red.withValues(alpha: 0.5),
                         size: 30,
                       ),
@@ -79,12 +79,12 @@ class CommonImageWidget extends StatelessWidget {
                     ? SizedBox.shrink()
                     : icon == null
                     ? Icon(
-                        CommonIcons.gallery,
+                        PrithBrokenIcons.gallery,
                         size: iconSize,
                         color: Colors.red.withValues(alpha: 0.5),
                       )
                     : Icon(
-                        icon ?? CommonIcons.gallery,
+                        icon ?? PrithBrokenIcons.gallery,
                         color: Colors.red.withValues(alpha: 0.5),
                         size: 30,
                       ),
