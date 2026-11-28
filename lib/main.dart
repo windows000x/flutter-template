@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +12,7 @@ import 'package:flutter_template/core/services/notification/firebase_notificatio
 import 'package:flutter_template/core/services/notification/local_notification_service.dart';
 import 'package:flutter_template/core/shared/providers.dart';
 // import 'package:flutter_template/firebase_options.dart';
-import 'package:flutter_template/screens/splash/shared/provider.dart';
+import 'package:flutter_template/features/splash/shared/provider.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:screen_protector/screen_protector.dart';

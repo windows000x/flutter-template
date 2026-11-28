@@ -3,13 +3,13 @@
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_template/core/infrastructure/dio_exceptions.dart';
 import 'package:flutter_template/core/infrastructure/hive_database.dart';
 import 'package:flutter_template/core/services/notification/firebase_notification_service.dart';
 import 'package:flutter_template/core/utils/toast.dart';
-import 'package:flutter_template/screens/splash/application/splash_state.dart';
+import 'package:flutter_template/features/splash/application/splash_state.dart';
 
 class SplashNotifier extends StateNotifier<SplashState> {
   SplashNotifier(this._dio, this._hiveDataBase) : super(const SplashState());

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/core/services/network/nointernet_connection_page.dart';
-import 'package:flutter_template/screens/splash/shared/provider.dart';
+import 'package:flutter_template/features/splash/shared/provider.dart';
 
 class NetworkServices extends ConsumerWidget {
   final Widget child;

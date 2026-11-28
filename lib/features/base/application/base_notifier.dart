@@ -2,7 +2,7 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_template/core/constants/api_endpoints.dart';
 import 'package:flutter_template/core/infrastructure/dio_exceptions.dart';
@@ -10,7 +10,7 @@ import 'package:flutter_template/core/infrastructure/hive_database.dart';
 import 'package:flutter_template/core/model/user_model.dart';
 import 'package:flutter_template/core/routes/app_router.gr.dart';
 import 'package:flutter_template/core/utils/toast.dart';
-import 'package:flutter_template/screens/base/application/base_state.dart';
+import 'package:flutter_template/features/base/application/base_state.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BaseNotifier extends StateNotifier<BaseState> {

@@ -1,7 +1,7 @@
-// ignore_for_file: unused_local_variable, deprecated_member_use
+// ignore_for_file: unused_local_variable
 
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_template/core/infrastructure/hive_database.dart';
@@ -9,9 +9,9 @@ import 'package:flutter_template/core/shared/providers.dart';
 import 'package:flutter_template/core/styles/app_colors.dart';
 import 'package:flutter_template/core/styles/app_text_style.dart';
 import 'package:prithbrokenicons/prith_broken_icons.dart';
-import 'package:flutter_template/screens/base/presentation/pages/users_page.dart';
-import 'package:flutter_template/screens/base/shared/providers.dart';
-import 'package:flutter_template/screens/splash/shared/provider.dart';
+import 'package:flutter_template/features/base/presentation/pages/users_page.dart';
+import 'package:flutter_template/features/base/shared/providers.dart';
+import 'package:flutter_template/features/splash/shared/provider.dart';
 
 @RoutePage()
 class BasePage extends ConsumerStatefulWidget {

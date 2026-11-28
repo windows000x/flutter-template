@@ -9,20 +9,21 @@ Production-ready Flutter architecture template used as the starting point for th
 
 ## 1. Overview
 
-| Item | Value |
-|------|-------|
-| App name | `JOB SWIPPER` (`AppStrings.appName`) |
-| Version | `1.0.0` |
-| Package | `flutter_template` |
-| Min SDK (Dart) | `^3.11.4` |
-| Base URL | `https://prithwithsahoo.com/api/v1/` (`AppUrls.baseUrl`) |
-| State management | Riverpod (`StateNotifier`) + Freezed |
-| Routing | auto_route (codegen) |
-| Networking | Dio + pretty_dio_logger |
-| Local storage | Hive |
-| Backend type | Custom PHP/Laravel-style REST API (prithwithsahoo.com) |
+| Item             | Value                                                    |
+| ---------------- | -------------------------------------------------------- |
+| App name         | `JOB SWIPPER` (`AppStrings.appName`)                     |
+| Version          | `1.0.0`                                                  |
+| Package          | `flutter_template`                                       |
+| Min SDK (Dart)   | `^3.11.4`                                                |
+| Base URL         | `https://prithwithsahoo.com/api/v1/` (`AppUrls.baseUrl`) |
+| State management | Riverpod (`StateNotifier`) + Freezed                     |
+| Routing          | auto_route (codegen)                                     |
+| Networking       | Dio + pretty_dio_logger                                  |
+| Local storage    | Hive                                                     |
+| Backend type     | Custom PHP/Laravel-style REST API (prithwithsahoo.com)   |
 
 **Feature flags / current state:**
+
 - Splash → Base page (bottom nav with Users list). Temporary routing (no auth gate yet).
 - Auth screens, Home screen, chat socket/reverb, cache/network/persistence infra: **placeholders or commented out** (not yet active).
 
@@ -45,10 +46,13 @@ Production-ready Flutter architecture template used as the starting point for th
 **Dev:** `build_runner`, `auto_route_generator`, `freezed`, `json_serializable`, `flutter_launcher_icons`.
 
 ### Code generation
+
 Run after modifying models / routes:
+
 ```bash
 flutter pub run build_runner build --delete-conflicting-outputs
 ```
+
 Generated files (`.g.dart`, `.freezed.dart`, `.gr.dart`) are committed to the repo.
 
 ---
@@ -120,7 +124,7 @@ lib/
 │       ├── toast.dart             #   showToastMessage / showDioError
 │       └── validator.dart         #   password, email, mobile, URL, image-file validators
 │
-├── screens/                       # Feature screens (feature-first, split into layers)
+├── features/                       # Feature screens (feature-first, split into layers)
 │   ├── auth/                      #   (empty – future login/signup/OTP/forgot-password)
 │   │
 │   ├── base/                      # Main shell with bottom navigation
@@ -167,28 +171,32 @@ test/
 ## 4. Architecture & Conventions
 
 ### Layering model (per feature)
-Every feature folder (`screens/<feature>`) follows the same internal split:
 
-| Folder | Layer | Responsibility |
-|--------|-------|----------------|
-| `application/` | Business logic | `*Notifier` (StateNotifier) + `*State` (Freezed) |
-| `presentation/` | UI | `*Page` widgets (annotated `@RoutePage()`) |
-| `shared/` | Wiring | `provider.dart` – exposes the feature's Riverpod provider(s) |
+Every feature folder (`features/<feature>`) follows the same internal split:
+
+| Folder          | Layer          | Responsibility                                               |
+| --------------- | -------------- | ------------------------------------------------------------ |
+| `application/`  | Business logic | `*Notifier` (StateNotifier) + `*State` (Freezed)             |
+| `presentation/` | UI             | `*Page` widgets (annotated `@RoutePage()`)                   |
+| `shared/`       | Wiring         | `provider.dart` – exposes the feature's Riverpod provider(s) |
 
 - **State** is a Freezed immutable class; **Notifier** exposes methods that call APIs/services and emit new state via `state = state.copyWith(...)`.
 - **Providers** are declared in `shared/provider(s).dart`, constructing notifiers with deps read from global providers (`dioProvider`, `hiveProvider`).
 - **Pages** are `ConsumerWidget`/`ConsumerStatefulWidget` and use `ref.watch(provider)` / `ref.read(provider.notifier)`.
 
 ### Dependency direction
+
 `presentation → shared → application → core`. Features never import each other's internals; shared code lives in `core/`.
 
 ### Global providers (core/shared/providers.dart)
+
 - `dioProvider` – shared `Dio()` instance. Configured in `main.dart` `initializationProvider` (timeouts, baseUrl, logger interceptor).
 - `hiveProvider` – `HiveDatabase` singleton wrapper.
 - `placesProvider` – `GoogleMapsPlaces` (requires `AppApiKeys.key`).
 - `locationUriProvider` – builds Google Places autocomplete `Uri` per query.
 
 ### Bootstrap flow (main.dart)
+
 1. `ScreenProtector.preventScreenshotOn()` – blocks screenshots/recording.
 2. `Firebase.initializeApp()` (options commented out).
 3. Init local + firebase notification services; handle terminated message.
@@ -197,30 +205,32 @@ Every feature folder (`screens/<feature>`) follows the same internal split:
 6. `initializationProvider` (started in `initState`): init Hive → concurrently initialize theme, fetch FCM token, check internet → configure Dio.
 
 ### Routing (auto_route)
+
 - Routes defined in `core/routes/app_router.dart`: `/` → Splash (initial), `/basePage` → Base.
 - Add a route: add `@RoutePage()` on the page, add an `AutoRoute` entry, re-run build_runner.
 - Notification navigation (`NotificationNavigation`) currently pushes `BaseRoute` for all routes; extend the switch with real routes as they are built.
 
 ### Persistence keys (`AppPreferenceKeys` in hive_database.dart)
+
 `themeMode`, `token`, `userId`, `userRole` (stored in Hive box `Database`).
 
 ---
 
 ## 5. API Endpoints (ApiEndpoints)
 
-| Endpoint constant | Path |
-|-------------------|------|
-| signUp | `signup` |
-| signUpVerification | `signup/verification` |
-| signIn | `signin` |
-| logout | `auth/logout` |
-| resetPassword | `reset/own/password` |
-| changePassword | `change/own/password` |
-| userDetails | `own/details` |
-| storeDeviceToken | `store/own/devicetoken` |
-| updateProfile | `update/profile` |
-| uploadUserAssets | `update/resume/avaters` |
-| fetchAllUsers | `users` |
+| Endpoint constant  | Path                    |
+| ------------------ | ----------------------- |
+| signUp             | `signup`                |
+| signUpVerification | `signup/verification`   |
+| signIn             | `signin`                |
+| logout             | `auth/logout`           |
+| resetPassword      | `reset/own/password`    |
+| changePassword     | `change/own/password`   |
+| userDetails        | `own/details`           |
+| storeDeviceToken   | `store/own/devicetoken` |
+| updateProfile      | `update/profile`        |
+| uploadUserAssets   | `update/resume/avaters` |
+| fetchAllUsers      | `users`                 |
 
 Full URL = `AppUrls.baseUrl` + endpoint. **Auth token must be injected into the Dio headers** (interceptor not yet implemented; currently cleared by `BaseNotifier.unAuthenticatedUser`).
 
@@ -228,30 +238,31 @@ Full URL = `AppUrls.baseUrl` + endpoint. **Auth token must be injected into the 
 
 ## 6. Key Files Cheat-Sheet
 
-| Need to... | Open |
-|------------|------|
-| Change app name / version | `core/constants/app_strings.dart` |
-| Change API base URL | `core/constants/app_urls.dart` |
-| Add an API endpoint | `core/constants/api_endpoints.dart` |
-| Add Google Maps key | `core/constants/app_api_keys.dart` |
-| Add a route | `core/routes/app_router.dart` + `@RoutePage()` on page |
-| Add a model | new file under `core/model/` + run build_runner |
-| Add a global service/provider | `core/shared/providers.dart` |
-| Add colors / text styles | `core/styles/` |
-| New screen | new folder `screens/<feature>/` with `application`, `presentation`, `shared` |
-| Reusable UI | `lib/widgets/` |
-| Add assets/fonts | put files in `assets/` + register in `pubspec.yaml` |
-| Network error messages | `core/infrastructure/dio_exceptions.dart` |
-| Local storage | `core/infrastructure/hive_database.dart` (`HiveDatabase`, `AppPreferenceKeys`) |
-| Push notifications | `core/services/notification/` |
-| Offline handling | `core/services/network/` |
+| Need to...                    | Open                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| Change app name / version     | `core/constants/app_strings.dart`                                              |
+| Change API base URL           | `core/constants/app_urls.dart`                                                 |
+| Add an API endpoint           | `core/constants/api_endpoints.dart`                                            |
+| Add Google Maps key           | `core/constants/app_api_keys.dart`                                             |
+| Add a route                   | `core/routes/app_router.dart` + `@RoutePage()` on page                         |
+| Add a model                   | new file under `core/model/` + run build_runner                                |
+| Add a global service/provider | `core/shared/providers.dart`                                                   |
+| Add colors / text styles      | `core/styles/`                                                                 |
+| New screen                    | new folder `features/<feature>/` with `application`, `presentation`, `shared`  |
+| Reusable UI                   | `lib/widgets/`                                                                 |
+| Add assets/fonts              | put files in `assets/` + register in `pubspec.yaml`                            |
+| Network error messages        | `core/infrastructure/dio_exceptions.dart`                                      |
+| Local storage                 | `core/infrastructure/hive_database.dart` (`HiveDatabase`, `AppPreferenceKeys`) |
+| Push notifications            | `core/services/notification/`                                                  |
+| Offline handling              | `core/services/network/`                                                       |
 
 ---
 
 ## 7. Common Tasks
 
 **Add a new screen (feature):**
-1. Create `lib/screens/<feature>/{application,presentation,shared}/`.
+
+1. Create `lib/features/<feature>/{application,presentation,shared}/`.
 2. Create `*_state.dart` (Freezed) + `*_notifier.dart` (StateNotifier).
 3. Create `*_page.dart` annotated with `@RoutePage()`.
 4. Create `shared/provider.dart` exposing the `StateNotifierProvider`.
@@ -260,6 +271,7 @@ Full URL = `AppUrls.baseUrl` + endpoint. **Auth token must be injected into the 
 7. **Update this documentation** (structure + cheat-sheet).
 
 **Add a model:**
+
 1. Create `lib/core/model/<name>_model.dart` with `@freezed` + `@JsonSerializable`.
 2. Run build_runner to generate `.g.dart` / `.freezed.dart`.
 3. Update the structure section above.

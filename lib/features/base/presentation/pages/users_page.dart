@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_template/core/model/user_model.dart';
 import 'package:flutter_template/core/styles/app_colors.dart';
 import 'package:flutter_template/core/styles/app_text_style.dart';
-import 'package:flutter_template/screens/base/shared/providers.dart';
+import 'package:flutter_template/features/base/shared/providers.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class UsersPage extends ConsumerStatefulWidget {
